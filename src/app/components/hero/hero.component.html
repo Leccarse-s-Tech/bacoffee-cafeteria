@@ -1,0 +1,79 @@
+<section id="inicio" class="bg-[#F6F2E9] pb-14 pt-10 md:pb-20 md:pt-14">
+  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
+    <div class="grid grid-cols-1 items-end gap-10 lg:grid-cols-12 xl:gap-14">
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="overline-label text-[#9C6B43]">
+          CAFÉS MICRO LOTE · CENTRO DE GUARULHOS
+        </p>
+
+        <h1 class="hero-h1 mt-4 text-[#1D1E1C]">
+          Café de <em class="font-normal italic text-[#2E473B]">micro lote</em>, brunch aos domingos e tempo sem pressa.
+        </h1>
+
+        <p class="mt-6 max-w-[54ch] text-base leading-[1.65] text-[#4F524C] md:text-[1.0625rem]">
+          Na Avenida Salgado Filho, uma cafeteria liderada por empreendedoras locais com dois pavimentos, cozinha artesanal e ambiente feito para ficar.
+        </p>
+
+        <div class="mt-6 flex items-center gap-2.5 border-t border-[#D5CEBF] pt-5 text-sm font-medium text-[#1D1E1C]">
+          <svg
+            class="h-4 w-4 shrink-0 text-[#9C6B43]"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.175 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z" />
+          </svg>
+          <span>4,8 no Google Maps com 445 avaliações reais · Eleita Melhor Cafeteria de GRU</span>
+        </div>
+
+        <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            [href]="business.whatsappHeroReserveUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center bg-[#2E473B] px-6 py-3.5 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E]"
+          >
+            Reservar pelo WhatsApp
+          </a>
+          <a
+            [href]="business.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center border border-[#1D1E1C] px-6 py-3.5 text-sm font-medium text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8]"
+          >
+            Ver rota no Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <figure class="border border-[#D5CEBF] bg-[#EDE6D8]">
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <img
+              src="assets/images/hero-brunch.webp"
+              alt="Mesa de brunch da BACOFFEE CAFETERIA com avocado toast, ovos mexidos, minipães de queijo e cafés especiais sobre jogos americanos verdes."
+              width="1200"
+              height="896"
+              loading="eager"
+              fetchpriority="high"
+              class="h-full w-full object-cover"
+            />
+          </div>
+
+          <dl class="grid grid-cols-1 divide-y divide-[#D5CEBF] border-t border-[#D5CEBF] bg-[#F6F2E9] md:grid-cols-3 md:divide-x md:divide-y-0">
+            @for (item of metadata; track item.label) {
+              <div class="px-5 py-4">
+                <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-[#9C6B43]">
+                  {{ item.label }}
+                </dt>
+                <dd class="mt-1 text-sm leading-snug text-[#1D1E1C]">
+                  {{ item.value }}
+                </dd>
+              </div>
+            }
+          </dl>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

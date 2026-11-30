@@ -1,0 +1,85 @@
+<div class="h-[3px] w-full bg-[#84A58C]" aria-hidden="true"></div>
+<footer class="bg-[#1D1E1C] text-[#F6F2E9]">
+  <div class="mx-auto max-w-[1440px] px-6 py-14 md:px-10 md:py-16 xl:px-14">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <div class="inline-flex items-center gap-3">
+          <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#2E473B" />
+            <circle cx="32" cy="32" r="26" stroke="#84A58C" stroke-width="1.5" />
+            <path
+              d="M32 14C24.5 20.5 21 28 21 35C21 41.0751 25.9249 46 32 46C38.0751 46 43 41.0751 43 35C43 28 39.5 20.5 32 14Z"
+              stroke="#F6F2E9"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+            <path d="M32 14V46" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span class="font-display text-lg font-medium tracking-tight text-[#F6F2E9]">
+            {{ business.fullName }}
+          </span>
+        </div>
+        <p class="mt-4 max-w-[40ch] text-sm leading-relaxed text-[#F6F2E9]/75">
+          {{ business.shortTagline }}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <p class="overline-label text-[#84A58C]">Navegação</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          @for (item of navLinks; track item.href) {
+            <li>
+              <a
+                [href]="item.href"
+                class="text-[#F6F2E9]/82 transition-colors hover:text-[#F6F2E9]"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <p class="overline-label text-[#84A58C]">Canais</p>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a
+              [href]="business.whatsappVisitUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#F6F2E9]/82 transition-colors hover:text-[#F6F2E9]"
+            >
+              WhatsApp {{ business.phoneDisplay }}
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="business.instagramUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#F6F2E9]/82 transition-colors hover:text-[#F6F2E9]"
+            >
+              Instagram {{ business.instagramHandle }}
+            </a>
+          </li>
+          <li>
+            <a
+              [href]="business.googleMapsUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#F6F2E9]/82 transition-colors hover:text-[#F6F2E9]"
+            >
+              Google Maps
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col justify-between gap-3 border-t border-[#F6F2E9]/15 pt-6 text-xs text-[#F6F2E9]/65 sm:flex-row sm:items-center">
+      <p>{{ business.addressFooter }}</p>
+      <p>{{ business.fullName }}</p>
+    </div>
+  </div>
+</footer>

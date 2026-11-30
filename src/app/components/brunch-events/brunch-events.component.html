@@ -1,0 +1,36 @@
+<section id="brunch-eventos" class="border-y border-[#C8D6CA] bg-[#E3ECE4]">
+  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
+    <div class="grid grid-cols-1 divide-y divide-[#C8D6CA] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+      @for (panel of panels; track panel.id; let idx = $index) {
+        <article
+          appRevealOnScroll
+          [revealDelay]="idx * 70"
+          class="flex flex-col justify-between py-16 md:py-24"
+          [class.lg:pr-14]="idx === 0"
+          [class.lg:pl-14]="idx === 1"
+        >
+          <div>
+            <p class="overline-label text-[#2E473B]">{{ panel.overline }}</p>
+            <h3 class="mt-4 font-display text-2xl font-medium leading-[1.15] tracking-[-0.015em] text-[#1D1E1C] md:text-3xl">
+              {{ panel.title }}
+            </h3>
+            <p class="mt-5 max-w-[54ch] text-base leading-[1.65] text-[#4F524C]">
+              {{ panel.copy }}
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <a
+              [href]="panel.ctaHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center bg-[#2E473B] px-6 py-3.5 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E]"
+            >
+              {{ panel.ctaLabel }}
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

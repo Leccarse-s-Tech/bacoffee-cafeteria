@@ -1,0 +1,102 @@
+<section id="cardapio" class="bg-[#F6F2E9] py-20 md:py-28">
+  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
+    <div appRevealOnScroll class="grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="overline-label text-[#9C6B43]">DA COZINHA E DO BALCÃO</p>
+        <h2 class="section-h2 mt-3 text-[#1D1E1C]">
+          Sabores preparados com calma, do primeiro expresso ao brunch de domingo.
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="max-w-[52ch] border-l-2 border-[#84A58C] pl-4 text-sm leading-relaxed text-[#4F524C] md:text-base">
+          Opções veganas, vegetarianas e cardápio infantil disponíveis. Experiência média de R$ 40 a R$ 60 por pessoa.
+        </p>
+      </div>
+    </div>
+
+    <div
+      role="tablist"
+      aria-label="Categorias do cardápio da Bacoffee"
+      class="mt-10 flex flex-wrap gap-2.5 border-b border-[#D5CEBF] pb-6"
+    >
+      @for (category of categories; track category.id; let idx = $index) {
+        <button
+          type="button"
+          role="tab"
+          [id]="'tab-' + category.id"
+          [attr.aria-selected]="activeCategoryId() === category.id"
+          [attr.aria-controls]="'panel-' + category.id"
+          [attr.tabindex]="activeCategoryId() === category.id ? 0 : -1"
+          (click)="selectCategory(category.id)"
+          (keydown)="onTabKeydown($event, idx)"
+          class="cursor-pointer border px-4 py-2.5 text-sm font-medium transition-colors md:px-5"
+          [class.bg-[#2E473B]]="activeCategoryId() === category.id"
+          [class.border-[#2E473B]]="activeCategoryId() === category.id"
+          [class.text-[#F6F2E9]]="activeCategoryId() === category.id"
+          [class.bg-[#EDE6D8]]="activeCategoryId() !== category.id"
+          [class.border-[#D5CEBF]]="activeCategoryId() !== category.id"
+          [class.text-[#1D1E1C]]="activeCategoryId() !== category.id"
+          [class.hover:border-[#9C6B43]]="activeCategoryId() !== category.id"
+        >
+          {{ category.label }}
+        </button>
+      }
+    </div>
+
+    @let current = activeCategory();
+    <div
+      role="tabpanel"
+      [id]="'panel-' + current.id"
+      [attr.aria-labelledby]="'tab-' + current.id"
+      class="mt-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 xl:gap-14"
+    >
+      <div class="lg:col-span-7">
+        <div class="grid grid-cols-1 gap-x-10 divide-y divide-[#D5CEBF] border-y border-[#D5CEBF] md:grid-cols-2 md:divide-y-0">
+          @for (item of current.items; track item.name) {
+            <article class="border-[#D5CEBF] py-5 md:border-b">
+              <h3 class="font-display text-lg font-medium text-[#1D1E1C]">
+                {{ item.name }}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-[#4F524C]">
+                {{ item.description }}
+              </p>
+            </article>
+          }
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5">
+        <div class="border border-[#D5CEBF] bg-[#EDE6D8]">
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <img
+              [src]="current.image"
+              [alt]="current.imageAlt"
+              width="1200"
+              height="900"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <div class="border-t border-[#D5CEBF] p-6">
+            <p class="text-sm leading-relaxed text-[#4F524C]">
+              {{ current.caption }}
+            </p>
+            <div class="mt-5 border-t border-[#D5CEBF] pt-5">
+              <p class="font-display text-lg font-medium text-[#1D1E1C]">
+                Quer consultar o cardápio do dia ou fazer um pedido?
+              </p>
+              <a
+                [href]="business.whatsappMenuUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex w-full items-center justify-center bg-[#2E473B] px-5 py-3 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E] sm:w-auto"
+              >
+                Consultar pelo WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

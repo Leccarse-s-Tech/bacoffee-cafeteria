@@ -1,0 +1,129 @@
+<a
+  href="#conteudo-principal"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[#2E473B] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-[#F6F2E9]"
+>
+  Pular para o conteúdo principal
+</a>
+
+<div class="awning-stripe h-[6px] w-full" aria-hidden="true"></div>
+
+<header class="sticky top-0 z-40 border-b border-[#D5CEBF] bg-[#F6F2E9]/92 backdrop-blur-md">
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-4 md:px-10 xl:px-14">
+    <a
+      href="#inicio"
+      class="group inline-flex items-center gap-3 text-[#1D1E1C] transition-opacity hover:opacity-85"
+      aria-label="BACOFFEE CAFETERIA, voltar ao início"
+    >
+      <svg
+        class="h-10 w-10 shrink-0"
+        viewBox="0 0 64 64"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="32" cy="32" r="30" fill="#2E473B" />
+        <circle cx="32" cy="32" r="26" stroke="#84A58C" stroke-width="1.5" />
+        <path
+          d="M32 14C24.5 20.5 21 28 21 35C21 41.0751 25.9249 46 32 46C38.0751 46 43 41.0751 43 35C43 28 39.5 20.5 32 14Z"
+          stroke="#F6F2E9"
+          stroke-width="2"
+          stroke-linejoin="round"
+        />
+        <path d="M32 14V46" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M32 28C35.5 26 38.5 24 40.5 21.5" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
+        <path d="M32 35C28.5 33 25.5 31 23.5 28.5" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
+      </svg>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-lg font-medium tracking-tight text-[#1D1E1C] sm:text-xl">
+          {{ business.name }}
+        </span>
+        <span class="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#4F524C]">
+          {{ business.subtitle }}
+        </span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
+      @for (item of navLinks; track item.href) {
+        <a
+          [href]="item.href"
+          class="text-sm font-medium text-[#1D1E1C] transition-colors hover:text-[#2E473B]"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="hidden items-center lg:flex">
+      <a
+        [href]="business.whatsappHeaderUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center bg-[#2E473B] px-5 py-2.5 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E]"
+      >
+        Falar no WhatsApp
+      </a>
+    </div>
+
+    <button
+      type="button"
+      class="inline-flex items-center gap-2 border border-[#1D1E1C] px-4 py-2 text-sm font-medium text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8] lg:hidden"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-controls="menu-mobile"
+      (click)="toggleMobileMenu()"
+    >
+      <span>{{ mobileMenuOpen() ? 'Fechar' : 'Menu' }}</span>
+      <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        @if (mobileMenuOpen()) {
+          <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round" />
+        } @else {
+          <path d="M3 6h14M3 10h14M3 14h14" stroke-linecap="round" />
+        }
+      </svg>
+    </button>
+  </div>
+
+  @if (mobileMenuOpen()) {
+    <div
+      id="menu-mobile"
+      class="border-t border-[#D5CEBF] bg-[#F6F2E9] px-6 py-6 lg:hidden"
+    >
+      <nav class="flex flex-col divide-y divide-[#D5CEBF]" aria-label="Menu mobile">
+        @for (item of navLinks; track item.href) {
+          <a
+            [href]="item.href"
+            class="py-3.5 text-base font-medium text-[#1D1E1C] transition-colors hover:text-[#2E473B]"
+            (click)="closeMobileMenu()"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+
+      <div class="mt-5 border-t border-[#D5CEBF] pt-5 text-xs leading-relaxed text-[#4F524C]">
+        <p class="font-semibold uppercase tracking-[0.14em] text-[#9C6B43]">Funcionamento</p>
+        <p class="mt-1.5">Terça a sexta 09h às 19h30 · Sábado 08h às 19h · Domingo 08h às 12h</p>
+      </div>
+
+      <div class="mt-5 flex flex-col gap-3">
+        <a
+          [href]="business.whatsappHeaderUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center bg-[#2E473B] px-5 py-3 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E]"
+          (click)="closeMobileMenu()"
+        >
+          Falar no WhatsApp
+        </a>
+        <a
+          [href]="business.googleMapsUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center border border-[#1D1E1C] px-5 py-3 text-sm font-medium text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8]"
+          (click)="closeMobileMenu()"
+        >
+          Ver rota no Google Maps
+        </a>
+      </div>
+    </div>
+  }
+</header>
