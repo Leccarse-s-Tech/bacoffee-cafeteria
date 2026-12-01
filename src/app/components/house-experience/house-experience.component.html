@@ -1,10 +1,10 @@
 <section
   id="a-casa"
   appScrollProgress
-  class="relative overflow-hidden bg-[#2E473B] py-20 text-[#F6F2E9] md:py-28"
+  class="relative w-full max-w-full overflow-hidden bg-[#2E473B] py-20 text-[#F6F2E9] md:py-28"
 >
   <svg
-    class="scroll-botanical-drift pointer-events-none absolute -right-16 top-10 h-96 w-96 text-[#84A58C]/15"
+    class="scroll-botanical-drift pointer-events-none absolute -right-8 top-10 h-52 w-52 text-[#84A58C]/15 md:-right-16 md:h-96 md:w-96"
     viewBox="0 0 240 240"
     fill="none"
     aria-hidden="true"
@@ -20,15 +20,15 @@
     <path d="M120 120C106 112 96 104 88 94" stroke="currentColor" stroke-width="1" />
   </svg>
 
-  <div class="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+  <div class="relative z-10 w-full px-4 sm:px-8 lg:px-12 xl:px-16">
     <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
+      <div class="min-w-0 lg:col-span-7">
         <p class="overline-label text-[#D9B38C]">A CASA</p>
         <h2 class="section-h2 mt-3 text-[#F6F2E9]">
           Dois pavimentos de luz natural, madeira e boa conversa.
         </h2>
       </div>
-      <div class="lg:col-span-5">
+      <div class="min-w-0 lg:col-span-5">
         <p class="max-w-[48ch] text-base leading-[1.7] text-[#F6F2E9]/84">
           Cobertura envidraçada, mesas externas e estante de livros e jogos para ficar à vontade durante o café ou o trabalho.
         </p>
@@ -37,7 +37,7 @@
   </div>
 
   <div class="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-0">
-    <div class="lg:col-span-8">
+    <div class="min-w-0 lg:col-span-8">
       <div class="overflow-hidden border-y border-[#F6F2E9]/20 lg:border-r">
         <img
           src="assets/images/house-salon.webp"
@@ -50,7 +50,7 @@
       </div>
     </div>
 
-    <div class="px-5 sm:px-8 lg:col-span-4 lg:-ml-16 lg:px-0 lg:pr-12 xl:pr-16">
+    <div class="min-w-0 px-4 sm:px-8 lg:col-span-4 lg:-ml-16 lg:px-0 lg:pr-12 xl:pr-16">
       <div class="overflow-hidden border border-[#F6F2E9]/25 bg-[#23372E] shadow-none">
         <img
           src="assets/images/house-detail.webp"
@@ -64,13 +64,13 @@
     </div>
   </div>
 
-  <div class="relative z-10 mt-14 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
-    <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#F6F2E9]/20 pt-7 text-sm text-[#F6F2E9]/88">
+  <div class="relative z-10 mt-14 w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+    <ul class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#F6F2E9]/20 pt-7 text-sm text-[#F6F2E9]/88 sm:gap-x-6 sm:gap-y-3">
       @for (tag of tags; track tag; let isLast = $last) {
-        <li class="inline-flex items-center gap-6">
+        <li class="inline-flex min-w-0 items-center gap-4 sm:gap-6">
           <span>{{ tag }}</span>
           @if (!isLast) {
-            <span class="h-1.5 w-1.5 rounded-full bg-[#84A58C]" aria-hidden="true"></span>
+            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#84A58C]" aria-hidden="true"></span>
           }
         </li>
       }

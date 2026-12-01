@@ -7,15 +7,15 @@
 
 <div class="awning-stripe h-[6px] w-full" aria-hidden="true"></div>
 
-<header class="sticky top-0 z-40 border-b border-[#D5CEBF] bg-[#F6F2E9]/94 backdrop-blur-md">
-  <div class="flex w-full items-center justify-between gap-6 px-5 py-3.5 sm:px-8 lg:px-12 xl:px-16">
+<header class="sticky top-0 z-40 w-full max-w-full overflow-x-clip border-b border-[#D5CEBF] bg-[#F6F2E9]/94 backdrop-blur-md">
+  <div class="flex w-full items-center justify-between gap-2 px-4 py-3.5 sm:gap-6 sm:px-8 lg:px-12 xl:px-16">
     <a
       href="#inicio"
-      class="group inline-flex items-center gap-3 text-[#1D1E1C] transition-opacity hover:opacity-85"
+      class="group inline-flex min-w-0 items-center gap-2 text-[#1D1E1C] transition-opacity hover:opacity-85 sm:gap-3"
       aria-label="BACOFFEE CAFETERIA, voltar ao início"
     >
       <svg
-        class="scroll-emblem h-10 w-10 shrink-0"
+        class="scroll-emblem h-8 w-8 shrink-0 sm:h-10 sm:w-10"
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
@@ -32,11 +32,11 @@
         <path d="M32 28C35.5 26 38.5 24 40.5 21.5" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
         <path d="M32 35C28.5 33 25.5 31 23.5 28.5" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
       </svg>
-      <span class="flex flex-col leading-none">
-        <span class="font-display text-lg font-medium tracking-tight text-[#1D1E1C] sm:text-xl">
+      <span class="flex min-w-0 flex-col leading-none">
+        <span class="font-display text-base font-medium tracking-tight text-[#1D1E1C] sm:text-xl">
           {{ business.name }}
         </span>
-        <span class="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-[#4F524C]">
+        <span class="mt-1 text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-[#4F524C] sm:text-[0.65rem]">
           {{ business.subtitle }}
         </span>
       </span>
@@ -66,7 +66,7 @@
 
     <button
       type="button"
-      class="inline-flex items-center gap-2 border border-[#1D1E1C] px-4 py-2 text-sm font-medium text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8] lg:hidden"
+      class="inline-flex shrink-0 items-center gap-2 border border-[#1D1E1C] px-3 py-1.5 text-xs font-medium text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8] sm:px-4 sm:py-2 sm:text-sm lg:hidden"
       [attr.aria-expanded]="mobileMenuOpen()"
       aria-controls="menu-mobile"
       (click)="toggleMobileMenu()"
@@ -85,7 +85,7 @@
   @if (mobileMenuOpen()) {
     <div
       id="menu-mobile"
-      class="border-t border-[#D5CEBF] bg-[#F6F2E9] px-5 py-6 sm:px-8 lg:hidden"
+      class="border-t border-[#D5CEBF] bg-[#F6F2E9] px-4 py-6 sm:px-8 lg:hidden"
     >
       <nav class="flex flex-col divide-y divide-[#D5CEBF]" aria-label="Menu mobile">
         @for (item of navLinks; track item.href) {

@@ -1,9 +1,9 @@
 <div class="h-[3px] w-full bg-[#84A58C]" aria-hidden="true"></div>
-<footer class="bg-[#1D1E1C] text-[#F6F2E9]">
-  <div class="w-full px-5 py-14 sm:px-8 md:py-16 lg:px-12 xl:px-16">
+<footer class="w-full max-w-full overflow-x-clip bg-[#1D1E1C] text-[#F6F2E9]">
+  <div class="w-full px-4 py-14 sm:px-8 md:py-16 lg:px-12 xl:px-16">
     <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-      <div class="md:col-span-5">
-        <div class="inline-flex items-center gap-3">
+      <div class="min-w-0 md:col-span-5">
+        <div class="inline-flex min-w-0 items-center gap-3">
           <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
             <circle cx="32" cy="32" r="30" fill="#2E473B" />
             <circle cx="32" cy="32" r="26" stroke="#84A58C" stroke-width="1.5" />
@@ -15,7 +15,7 @@
             />
             <path d="M32 14V46" stroke="#84A58C" stroke-width="1.5" stroke-linecap="round" />
           </svg>
-          <span class="font-display text-lg font-medium tracking-tight text-[#F6F2E9]">
+          <span class="min-w-0 font-display text-lg font-medium tracking-tight text-[#F6F2E9]">
             {{ business.fullName }}
           </span>
         </div>
@@ -24,7 +24,7 @@
         </p>
       </div>
 
-      <div class="md:col-span-3">
+      <div class="min-w-0 md:col-span-3">
         <p class="overline-label text-[#84A58C]">Navegação</p>
         <ul class="mt-4 space-y-2.5 text-sm">
           @for (item of navLinks; track item.href) {
@@ -40,7 +40,7 @@
         </ul>
       </div>
 
-      <div class="md:col-span-4">
+      <div class="min-w-0 md:col-span-4">
         <p class="overline-label text-[#84A58C]">Canais</p>
         <ul class="mt-4 space-y-2.5 text-sm">
           <li>
