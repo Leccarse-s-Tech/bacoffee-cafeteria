@@ -1,4 +1,4 @@
-<section id="avaliacoes" class="linen-surface w-full max-w-full overflow-x-clip py-20 md:py-28">
+<section id="avaliacoes" appScrollProgress class="linen-surface w-full max-w-full overflow-x-clip py-20 md:py-28">
   <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
     <div class="grid grid-cols-1 items-end gap-8 border-b border-[#D5CEBF] pb-10 lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-7">
@@ -8,7 +8,7 @@
         </h2>
       </div>
 
-      <div class="flex min-w-0 flex-col items-start justify-between gap-4 border border-[#D5CEBF] bg-[#EDE6D8] p-5 sm:flex-row sm:items-center sm:p-6 lg:col-span-5">
+      <div class="review-card-surface flex min-w-0 flex-col items-start justify-between gap-4 border border-[#D5CEBF] p-5 sm:flex-row sm:items-center sm:p-6 lg:col-span-5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-baseline gap-3">
             <span class="font-display text-4xl font-medium text-[#1D1E1C]">
@@ -38,10 +38,10 @@
       </div>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
-      <div class="flex min-w-0 flex-col gap-6">
+    <div class="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3 lg:py-6">
+      <div class="scroll-reviews-side flex min-w-0 flex-col gap-6">
         @for (review of col1Reviews; track review.author) {
-          <article class="min-w-0 border border-[#D5CEBF] bg-[#EDE6D8] p-5 sm:p-7">
+          <article class="review-card-surface min-w-0 border border-[#D5CEBF] p-5 sm:p-7">
             <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -61,9 +61,9 @@
         }
       </div>
 
-      <div class="flex min-w-0 flex-col gap-6">
+      <div class="scroll-reviews-center flex min-w-0 flex-col gap-6">
         @for (review of col2Reviews; track review.author) {
-          <article class="min-w-0 border border-[#D5CEBF] bg-[#EDE6D8] p-5 sm:p-7">
+          <article class="review-card-surface min-w-0 border border-[#D5CEBF] p-5 sm:p-7">
             <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -83,9 +83,9 @@
         }
       </div>
 
-      <div class="flex min-w-0 flex-col gap-6">
+      <div class="scroll-reviews-side flex min-w-0 flex-col gap-6">
         @for (review of col3Reviews; track review.author) {
-          <article class="min-w-0 border border-[#D5CEBF] bg-[#EDE6D8] p-5 sm:p-7">
+          <article class="review-card-surface min-w-0 border border-[#D5CEBF] p-5 sm:p-7">
             <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">

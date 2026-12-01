@@ -1,7 +1,7 @@
 <section
   id="a-casa"
   appScrollProgress
-  class="relative w-full max-w-full overflow-hidden bg-[#2E473B] py-20 text-[#F6F2E9] md:py-28"
+  class="moss-ceramic-surface relative w-full max-w-full overflow-hidden py-20 text-[#F6F2E9] md:py-28"
 >
   <svg
     class="scroll-botanical-drift pointer-events-none absolute -right-8 top-10 h-52 w-52 text-[#84A58C]/15 md:-right-16 md:h-96 md:w-96"
@@ -30,7 +30,7 @@
       </div>
       <div class="min-w-0 lg:col-span-5">
         <p class="max-w-[48ch] text-base leading-[1.7] text-[#F6F2E9]/84">
-          Cobertura envidraçada, mesas externas e estante de livros e jogos para ficar à vontade durante o café ou o trabalho.
+          Cobertura envidraçada, mesas externas, livros, jogos e Wi-Fi para trabalhar com calma em um espaço pet friendly, acessível e acolhedor.
         </p>
       </div>
     </div>
@@ -45,7 +45,7 @@
           width="1600"
           height="900"
           loading="lazy"
-          class="scroll-parallax-back aspect-[16/9] w-full object-cover"
+          class="scroll-house-salon aspect-[16/9] w-full object-cover"
         />
       </div>
     </div>
@@ -58,22 +58,9 @@
           width="900"
           height="1200"
           loading="lazy"
-          class="scroll-parallax-front aspect-[3/4] w-full object-cover"
+          class="scroll-house-detail aspect-[3/4] w-full object-cover"
         />
       </div>
     </div>
-  </div>
-
-  <div class="relative z-10 mt-14 w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-    <ul class="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[#F6F2E9]/20 pt-7 text-sm text-[#F6F2E9]/88 sm:gap-x-6 sm:gap-y-3">
-      @for (tag of tags; track tag; let isLast = $last) {
-        <li class="inline-flex min-w-0 items-center gap-4 sm:gap-6">
-          <span>{{ tag }}</span>
-          @if (!isLast) {
-            <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-[#84A58C]" aria-hidden="true"></span>
-          }
-        </li>
-      }
-    </ul>
   </div>
 </section>

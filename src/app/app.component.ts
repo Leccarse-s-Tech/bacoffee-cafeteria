@@ -5,7 +5,6 @@ import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
 import { HouseExperienceComponent } from './components/house-experience/house-experience.component';
 import { MenuShowcaseComponent } from './components/menu-showcase/menu-showcase.component';
-import { PillarsStripComponent } from './components/pillars-strip/pillars-strip.component';
 import { ReviewsSectionComponent } from './components/reviews-section/reviews-section.component';
 import { VisitSectionComponent } from './components/visit-section/visit-section.component';
 
@@ -15,7 +14,6 @@ import { VisitSectionComponent } from './components/visit-section/visit-section.
   imports: [
     HeaderComponent,
     HeroComponent,
-    PillarsStripComponent,
     MenuShowcaseComponent,
     HouseExperienceComponent,
     BrunchEventsComponent,

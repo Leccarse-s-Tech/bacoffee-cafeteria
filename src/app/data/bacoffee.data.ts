@@ -8,11 +8,6 @@ export interface HeroMetadataItem {
   readonly value: string;
 }
 
-export interface PillarItem {
-  readonly title: string;
-  readonly description: string;
-}
-
 export interface MenuItem {
   readonly name: string;
   readonly description: string;
@@ -90,28 +85,8 @@ export const FOOTER_LINKS: readonly NavLink[] = [
 ];
 
 export const HERO_METADATA: readonly HeroMetadataItem[] = [
-  { label: 'Horários', value: 'Ter a Sex 09h às 19h30 · Sáb 08h às 19h · Dom 08h às 12h' },
+  { label: 'Horários', value: 'Ter a Sex 09h às 19h30, Sáb 08h às 19h, Dom 08h às 12h' },
   { label: 'Faixa de preço', value: 'R$ 40 a R$ 60 por pessoa' },
-  { label: 'Endereço', value: 'Av. Salgado Filho, 1155' },
-];
-
-export const PILLARS: readonly PillarItem[] = [
-  {
-    title: 'Cafés especiais na medida',
-    description: 'Quentes ou gelados, com escolha de leite e sabores.',
-  },
-  {
-    title: 'Dois pavimentos e cobertura',
-    description: 'Mesas internas, área externa, livros e jogos.',
-  },
-  {
-    title: 'Notebook e pet bem-vindos',
-    description: 'Wi-Fi gratuito e salão confortável para trabalhar.',
-  },
-  {
-    title: 'Casa acolhedora',
-    description: 'Empreendedoras locais, acessibilidade e espaço seguro.',
-  },
 ];
 
 export const MENU_CATEGORIES: readonly MenuCategory[] = [
@@ -227,15 +202,6 @@ export const MENU_CATEGORIES: readonly MenuCategory[] = [
       },
     ],
   },
-];
-
-export const HOUSE_TAGS: readonly string[] = [
-  'Dois pavimentos e cobertura',
-  'Livros e jogos no salão',
-  'Wi-Fi e mesas para notebook',
-  'Pet friendly',
-  'Entrada e banheiro acessíveis',
-  'Espaço seguro LGBTQ+',
 ];
 
 export const BRUNCH_AND_EVENTS: readonly BrunchEventPanel[] = [

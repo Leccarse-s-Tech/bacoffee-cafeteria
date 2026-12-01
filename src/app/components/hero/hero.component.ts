@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BUSINESS_INFO, HERO_METADATA } from '../../data/bacoffee.data';
+import { ScrollProgressDirective } from '../../directives/scroll-progress.directive';
 
 @Component({
   selector: 'app-hero',
   standalone: true,
+  imports: [ScrollProgressDirective],
   templateUrl: './hero.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

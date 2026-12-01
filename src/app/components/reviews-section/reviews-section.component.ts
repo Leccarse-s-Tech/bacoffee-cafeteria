@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { BUSINESS_INFO, GOOGLE_REVIEWS } from '../../data/bacoffee.data';
+import { ScrollProgressDirective } from '../../directives/scroll-progress.directive';
 
 @Component({
   selector: 'app-reviews-section',
   standalone: true,
+  imports: [ScrollProgressDirective],
   templateUrl: './reviews-section.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
