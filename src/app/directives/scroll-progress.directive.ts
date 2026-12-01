@@ -2,6 +2,7 @@ import {
   AfterViewInit,
   Directive,
   ElementRef,
+  NgZone,
   OnDestroy,
   PLATFORM_ID,
   inject,
@@ -15,6 +16,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class ScrollProgressDirective implements AfterViewInit, OnDestroy {
   private readonly elementRef = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly ngZone = inject(NgZone);
 
   private rafId: number | null = null;
   private scrollListener: (() => void) | null = null;
@@ -69,9 +71,11 @@ export class ScrollProgressDirective implements AfterViewInit, OnDestroy {
     this.scrollListener = scheduleUpdate;
     this.resizeListener = scheduleUpdate;
 
-    window.addEventListener('scroll', this.scrollListener, { passive: true });
-    window.addEventListener('resize', this.resizeListener, { passive: true });
-    update();
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.scrollListener as () => void, { passive: true });
+      window.addEventListener('resize', this.resizeListener as () => void, { passive: true });
+      update();
+    });
   }
 
   private cleanupListeners(): void {
