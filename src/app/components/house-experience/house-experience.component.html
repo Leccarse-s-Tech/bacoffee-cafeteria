@@ -1,71 +1,79 @@
-<section id="a-casa" class="bg-[#2E473B] py-20 text-[#F6F2E9] md:py-28">
-  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
-    <div appRevealOnScroll class="grid grid-cols-1 gap-8 border-b border-[#F6F2E9]/20 pb-10 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-8">
-        <p class="overline-label text-[#C89A6E]">O ESPAÇO</p>
+<section
+  id="a-casa"
+  appScrollProgress
+  class="relative overflow-hidden bg-[#2E473B] py-20 text-[#F6F2E9] md:py-28"
+>
+  <svg
+    class="scroll-botanical-drift pointer-events-none absolute -right-16 top-10 h-96 w-96 text-[#84A58C]/15"
+    viewBox="0 0 240 240"
+    fill="none"
+    aria-hidden="true"
+  >
+    <circle cx="120" cy="120" r="98" stroke="currentColor" stroke-width="1" />
+    <path
+      d="M120 34C96 64 84 94 84 126C84 152 100 174 120 174C140 174 156 152 156 126C156 94 144 64 120 34Z"
+      stroke="currentColor"
+      stroke-width="1.2"
+    />
+    <path d="M120 34V174" stroke="currentColor" stroke-width="1" />
+    <path d="M120 88C134 80 144 72 152 62" stroke="currentColor" stroke-width="1" />
+    <path d="M120 120C106 112 96 104 88 94" stroke="currentColor" stroke-width="1" />
+  </svg>
+
+  <div class="relative z-10 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+    <div class="grid grid-cols-1 gap-6 pb-12 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7">
+        <p class="overline-label text-[#D9B38C]">A CASA</p>
         <h2 class="section-h2 mt-3 text-[#F6F2E9]">
-          Uma cafeteria pensada para conversar, trabalhar ou simplesmente fazer uma pausa.
+          Dois pavimentos de luz natural, madeira e boa conversa.
         </h2>
       </div>
-      <div class="lg:col-span-4">
-        <p class="text-sm leading-[1.7] text-[#F6F2E9]/82 md:text-base">
-          Dois pavimentos no Centro de Guarulhos com luz natural, madeira carvalho, plantas e atendimento próximo em cada detalhe.
+      <div class="lg:col-span-5">
+        <p class="max-w-[48ch] text-base leading-[1.7] text-[#F6F2E9]/84">
+          Cobertura envidraçada, mesas externas e estante de livros e jogos para ficar à vontade durante o café ou o trabalho.
         </p>
       </div>
     </div>
+  </div>
 
-    <div class="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 xl:gap-14">
-      <div appRevealOnScroll class="grid grid-cols-1 gap-6 sm:grid-cols-12 lg:col-span-7">
-        <figure class="sm:col-span-8">
-          <div class="aspect-[16/10] w-full overflow-hidden border border-[#F6F2E9]/20">
-            <img
-              src="assets/images/house-salon.webp"
-              alt="Salão superior da BACOFFEE CAFETERIA com teto de madeira, janelas amplas e mesas para conversar ou trabalhar."
-              width="1600"
-              height="900"
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-          </div>
-          <figcaption class="mt-3 text-xs tracking-wide text-[#F6F2E9]/72">
-            Segundo pavimento envidraçado e cobertura com iluminação natural.
-          </figcaption>
-        </figure>
-
-        <figure class="sm:col-span-4">
-          <div class="aspect-[3/4] w-full overflow-hidden border border-[#F6F2E9]/20">
-            <img
-              src="assets/images/house-detail.webp"
-              alt="Preparo artesanal de café filtrado na hora sobre balança de precisão na BACOFFEE CAFETERIA."
-              width="1080"
-              height="1440"
-              loading="lazy"
-              class="h-full w-full object-cover"
-            />
-          </div>
-          <figcaption class="mt-3 text-xs tracking-wide text-[#F6F2E9]/72">
-            Extração cuidadosa em cada xícara.
-          </figcaption>
-        </figure>
-      </div>
-
-      <div appRevealOnScroll [revealDelay]="80" class="lg:col-span-5">
-        <ul class="divide-y divide-[#F6F2E9]/20 border-y border-[#F6F2E9]/20">
-          @for (item of highlights; track item.title) {
-            <li class="flex items-start gap-4 py-5">
-              <span class="mt-2.5 h-[1px] w-6 shrink-0 bg-[#84A58C]" aria-hidden="true"></span>
-              <div>
-                <h3 class="font-display text-lg font-medium text-[#F6F2E9]">
-                  {{ item.title }}
-                </h3>
-                <p class="mt-1.5 text-sm leading-[1.7] text-[#F6F2E9]/82">
-                  {{ item.description }}
-                </p>
-              </div>
-            </li>
-          }
-        </ul>
+  <div class="relative z-10 grid w-full grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-0">
+    <div class="lg:col-span-8">
+      <div class="overflow-hidden border-y border-[#F6F2E9]/20 lg:border-r">
+        <img
+          src="assets/images/house-salon.webp"
+          alt="Salão superior da BACOFFEE CAFETERIA com teto de madeira, janelas amplas e iluminação natural."
+          width="1600"
+          height="900"
+          loading="lazy"
+          class="scroll-parallax-back aspect-[16/9] w-full object-cover"
+        />
       </div>
     </div>
+
+    <div class="px-5 sm:px-8 lg:col-span-4 lg:-ml-16 lg:px-0 lg:pr-12 xl:pr-16">
+      <div class="overflow-hidden border border-[#F6F2E9]/25 bg-[#23372E] shadow-none">
+        <img
+          src="assets/images/house-detail.webp"
+          alt="Xícara verde musgo de café especial sobre mesa de carvalho ao lado de livro aberto e folhagens sob luz da manhã."
+          width="900"
+          height="1200"
+          loading="lazy"
+          class="scroll-parallax-front aspect-[3/4] w-full object-cover"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="relative z-10 mt-14 w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+    <ul class="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#F6F2E9]/20 pt-7 text-sm text-[#F6F2E9]/88">
+      @for (tag of tags; track tag; let isLast = $last) {
+        <li class="inline-flex items-center gap-6">
+          <span>{{ tag }}</span>
+          @if (!isLast) {
+            <span class="h-1.5 w-1.5 rounded-full bg-[#84A58C]" aria-hidden="true"></span>
+          }
+        </li>
+      }
+    </ul>
   </div>
 </section>

@@ -1,10 +1,8 @@
 <section id="brunch-eventos" class="border-y border-[#C8D6CA] bg-[#E3ECE4]">
-  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
+  <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
     <div class="grid grid-cols-1 divide-y divide-[#C8D6CA] lg:grid-cols-2 lg:divide-x lg:divide-y-0">
       @for (panel of panels; track panel.id; let idx = $index) {
         <article
-          appRevealOnScroll
-          [revealDelay]="idx * 70"
           class="flex flex-col justify-between py-16 md:py-24"
           [class.lg:pr-14]="idx === 0"
           [class.lg:pl-14]="idx === 1"

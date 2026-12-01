@@ -28,6 +28,7 @@ testem.log
 Thumbs.db
 PROMPT.md
 dossie.md
+qa_report.md
 .agents/
 .claude/
 skills-lock.json

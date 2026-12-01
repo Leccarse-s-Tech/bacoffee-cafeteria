@@ -9,8 +9,8 @@
   --color-brand-sage: #84A58C;
   --color-brand-moss: #2E473B;
   --color-brand-moss-hover: #23372E;
-  --color-accent-oak: #9C6B43;
-  --color-accent-oak-light: #C89A6E;
+  --color-accent-oak: #825632;
+  --color-accent-oak-light: #D9B38C;
   --color-ink-charcoal: #1D1E1C;
   --color-ink-muted: #4F524C;
   --color-hairline: #D5CEBF;
@@ -23,10 +23,12 @@
   --brand-sage: #84A58C;
   --brand-moss: #2E473B;
   --brand-moss-hover: #23372E;
-  --accent-oak: #9C6B43;
+  --accent-oak: #825632;
+  --accent-oak-light: #D9B38C;
   --ink-charcoal: #1D1E1C;
   --ink-muted: #4F524C;
   --line-hairline: #D5CEBF;
+  --page-sp: 0;
 }
 
 html {
@@ -44,14 +46,43 @@ body {
   font-family: var(--font-sans);
 }
 
-body::before {
-  content: "";
+.paper-grain {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.065;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      0deg,
+      rgba(29, 30, 28, 0.03) 0px,
+      rgba(29, 30, 28, 0.03) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+}
+
+.linen-surface {
+  background-color: #F6F2E9;
+  background-image: radial-gradient(rgba(130, 86, 50, 0.04) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
+}
+
+.sand-surface {
+  background-color: #EDE6D8;
+  background-image: linear-gradient(
+    135deg,
+    rgba(246, 242, 233, 0.35) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(246, 242, 233, 0.35) 50%,
+    rgba(246, 242, 233, 0.35) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 24px 24px;
 }
 
 section[id] {
@@ -64,16 +95,16 @@ section[id] {
 
 .hero-h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.75rem, 5vw, 4.75rem);
-  line-height: 1.04;
+  font-size: clamp(2.75rem, 4.8vw, 4.85rem);
+  line-height: 1.03;
   letter-spacing: -0.025em;
   font-weight: 500;
 }
 
 .section-h2 {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 3.1rem);
-  line-height: 1.1;
+  font-size: clamp(2.05rem, 3.3vw, 3.25rem);
+  line-height: 1.08;
   letter-spacing: -0.02em;
   font-weight: 500;
 }
@@ -94,30 +125,50 @@ section[id] {
 }
 
 :focus-visible {
-  outline: 2px solid #9C6B43;
+  outline: 2px solid #825632;
   outline-offset: 3px;
 }
 
-.reveal-pending {
-  opacity: 0;
-  transform: translateY(18px);
-  will-change: opacity, transform;
+.scroll-emblem {
+  transform: rotate(calc(var(--page-sp, 0) * 45deg));
+  will-change: transform;
 }
 
-.reveal-visible {
-  opacity: 1;
-  transform: none;
-  transition:
-    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+.scroll-photo-zoom {
+  transform: scale(calc(1.06 - var(--sp, 0.5) * 0.06));
+  will-change: transform;
+}
+
+.scroll-hero-zoom {
+  transform: scale(calc(1 + var(--page-sp, 0) * 0.05));
+  will-change: transform;
+}
+
+.scroll-parallax-front {
+  transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * -42px), 0);
+  will-change: transform;
+}
+
+.scroll-parallax-back {
+  transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * 18px), 0);
+  will-change: transform;
+}
+
+.scroll-botanical-drift {
+  transform: translate3d(calc((var(--sp, 0.5) - 0.5) * 28px), calc((var(--sp, 0.5) - 0.5) * -22px), 0);
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after,
-  .reveal-pending,
-  .reveal-visible {
+  .scroll-emblem,
+  .scroll-photo-zoom,
+  .scroll-hero-zoom,
+  .scroll-parallax-front,
+  .scroll-parallax-back,
+  .scroll-botanical-drift {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
@@ -125,7 +176,7 @@ section[id] {
     scroll-behavior: auto !important;
   }
 
-  body::before {
-    opacity: 0.025 !important;
+  .paper-grain {
+    opacity: 0.065 !important;
   }
 }

@@ -7,15 +7,15 @@
 
 <div class="awning-stripe h-[6px] w-full" aria-hidden="true"></div>
 
-<header class="sticky top-0 z-40 border-b border-[#D5CEBF] bg-[#F6F2E9]/92 backdrop-blur-md">
-  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-6 py-4 md:px-10 xl:px-14">
+<header class="sticky top-0 z-40 border-b border-[#D5CEBF] bg-[#F6F2E9]/94 backdrop-blur-md">
+  <div class="flex w-full items-center justify-between gap-6 px-5 py-3.5 sm:px-8 lg:px-12 xl:px-16">
     <a
       href="#inicio"
       class="group inline-flex items-center gap-3 text-[#1D1E1C] transition-opacity hover:opacity-85"
       aria-label="BACOFFEE CAFETERIA, voltar ao início"
     >
       <svg
-        class="h-10 w-10 shrink-0"
+        class="scroll-emblem h-10 w-10 shrink-0"
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
@@ -42,18 +42,18 @@
       </span>
     </a>
 
-    <nav class="hidden items-center gap-8 lg:flex" aria-label="Navegação principal">
-      @for (item of navLinks; track item.href) {
-        <a
-          [href]="item.href"
-          class="text-sm font-medium text-[#1D1E1C] transition-colors hover:text-[#2E473B]"
-        >
-          {{ item.label }}
-        </a>
-      }
-    </nav>
+    <div class="hidden items-center gap-8 lg:flex">
+      <nav class="flex items-center gap-8" aria-label="Navegação principal">
+        @for (item of navLinks; track item.href) {
+          <a
+            [href]="item.href"
+            class="text-sm font-medium text-[#1D1E1C] transition-colors hover:text-[#2E473B]"
+          >
+            {{ item.label }}
+          </a>
+        }
+      </nav>
 
-    <div class="hidden items-center lg:flex">
       <a
         [href]="business.whatsappHeaderUrl"
         target="_blank"
@@ -85,7 +85,7 @@
   @if (mobileMenuOpen()) {
     <div
       id="menu-mobile"
-      class="border-t border-[#D5CEBF] bg-[#F6F2E9] px-6 py-6 lg:hidden"
+      class="border-t border-[#D5CEBF] bg-[#F6F2E9] px-5 py-6 sm:px-8 lg:hidden"
     >
       <nav class="flex flex-col divide-y divide-[#D5CEBF]" aria-label="Menu mobile">
         @for (item of navLinks; track item.href) {
@@ -100,7 +100,7 @@
       </nav>
 
       <div class="mt-5 border-t border-[#D5CEBF] pt-5 text-xs leading-relaxed text-[#4F524C]">
-        <p class="font-semibold uppercase tracking-[0.14em] text-[#9C6B43]">Funcionamento</p>
+        <p class="font-semibold uppercase tracking-[0.14em] text-[#825632]">Funcionamento</p>
         <p class="mt-1.5">Terça a sexta 09h às 19h30 · Sábado 08h às 19h · Domingo 08h às 12h</p>
       </div>
 

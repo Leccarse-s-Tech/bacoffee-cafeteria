@@ -1,10 +1,10 @@
-<section id="avaliacoes" class="bg-[#F6F2E9] py-20 md:py-28">
-  <div class="mx-auto max-w-[1440px] px-6 md:px-10 xl:px-14">
-    <div appRevealOnScroll class="grid grid-cols-1 items-end gap-8 border-b border-[#D5CEBF] pb-10 lg:grid-cols-12">
+<section id="avaliacoes" class="linen-surface py-20 md:py-28">
+  <div class="w-full px-5 sm:px-8 lg:px-12 xl:px-16">
+    <div class="grid grid-cols-1 items-end gap-8 border-b border-[#D5CEBF] pb-10 lg:grid-cols-12">
       <div class="lg:col-span-7">
-        <p class="overline-label text-[#9C6B43]">QUEM VISITA, RECOMENDA</p>
+        <p class="overline-label text-[#825632]">QUEM VISITA, RECOMENDA</p>
         <h2 class="section-h2 mt-3 text-[#1D1E1C]">
-          Nota 4,8 construída em cada xícara e em cada atendimento.
+          O que contam quem passa pela mesa da Bacoffee.
         </h2>
       </div>
 
@@ -14,7 +14,7 @@
             <span class="font-display text-4xl font-medium text-[#1D1E1C]">
               {{ business.ratingValue }}
             </span>
-            <div class="flex items-center gap-1 text-[#9C6B43]" aria-label="Nota 4,8 de 5 estrelas">
+            <div class="flex items-center gap-1 text-[#825632]" aria-label="Nota 4,8 de 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.175 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z" />
@@ -38,15 +38,11 @@
       </div>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-      @for (review of featuredReviews; track review.author; let idx = $index) {
-        <article
-          appRevealOnScroll
-          [revealDelay]="idx * 60"
-          class="flex flex-col justify-between border border-[#D5CEBF] bg-[#EDE6D8] p-7 md:p-8"
-        >
-          <div>
-            <div class="flex items-center gap-1 text-[#9C6B43]" aria-label="Avaliação 5 estrelas">
+    <div class="mt-10 grid grid-cols-1 items-start gap-6 lg:grid-cols-3">
+      <div class="flex flex-col gap-6">
+        @for (review of col1Reviews; track review.author) {
+          <article class="border border-[#D5CEBF] bg-[#EDE6D8] p-7">
+            <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.175 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z" />
@@ -56,44 +52,58 @@
             <blockquote class="mt-5 text-sm leading-[1.7] text-[#1D1E1C] md:text-[0.95rem]">
               "{{ review.text }}"
             </blockquote>
-          </div>
+            <footer class="mt-6 border-t border-[#D5CEBF] pt-4">
+              <p class="font-display text-base font-medium text-[#1D1E1C]">
+                {{ review.author }}
+              </p>
+            </footer>
+          </article>
+        }
+      </div>
 
-          <footer class="mt-6 border-t border-[#D5CEBF] pt-4">
-            <p class="font-display text-base font-medium text-[#1D1E1C]">
-              {{ review.author }}
-            </p>
-          </footer>
-        </article>
-      }
-    </div>
-
-    <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-      @for (review of regularReviews; track review.author; let idx = $index) {
-        <article
-          appRevealOnScroll
-          [revealDelay]="idx * 50"
-          class="flex flex-col justify-between border border-[#D5CEBF] bg-[#EDE6D8] p-7"
-        >
-          <div>
-            <div class="flex items-center gap-1 text-[#9C6B43]" aria-label="Avaliação 5 estrelas">
+      <div class="flex flex-col gap-6">
+        @for (review of col2Reviews; track review.author) {
+          <article class="border border-[#D5CEBF] bg-[#EDE6D8] p-7">
+            <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
               @for (star of stars; track star) {
                 <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.175 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z" />
                 </svg>
               }
             </div>
-            <blockquote class="mt-5 text-sm leading-[1.7] text-[#1D1E1C]">
+            <blockquote class="mt-5 text-sm leading-[1.7] text-[#1D1E1C] md:text-[0.95rem]">
               "{{ review.text }}"
             </blockquote>
-          </div>
+            <footer class="mt-6 border-t border-[#D5CEBF] pt-4">
+              <p class="font-display text-base font-medium text-[#1D1E1C]">
+                {{ review.author }}
+              </p>
+            </footer>
+          </article>
+        }
+      </div>
 
-          <footer class="mt-6 border-t border-[#D5CEBF] pt-4">
-            <p class="font-display text-base font-medium text-[#1D1E1C]">
-              {{ review.author }}
-            </p>
-          </footer>
-        </article>
-      }
+      <div class="flex flex-col gap-6">
+        @for (review of col3Reviews; track review.author) {
+          <article class="border border-[#D5CEBF] bg-[#EDE6D8] p-7">
+            <div class="flex items-center gap-1 text-[#825632]" aria-label="Avaliação 5 estrelas">
+              @for (star of stars; track star) {
+                <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.16c.969 0 1.371 1.24.588 1.81l-3.366 2.446a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.366-2.445a1 1 0 00-1.175 0l-3.366 2.445c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.065 9.384c-.783-.57-.38-1.81.588-1.81h4.16a1 1 0 00.95-.69l1.286-3.957z" />
+                </svg>
+              }
+            </div>
+            <blockquote class="mt-5 text-sm leading-[1.7] text-[#1D1E1C] md:text-[0.95rem]">
+              "{{ review.text }}"
+            </blockquote>
+            <footer class="mt-6 border-t border-[#D5CEBF] pt-4">
+              <p class="font-display text-base font-medium text-[#1D1E1C]">
+                {{ review.author }}
+              </p>
+            </footer>
+          </article>
+        }
+      </div>
     </div>
   </div>
 </section>

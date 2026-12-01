@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { BUSINESS_INFO, MENU_CATEGORIES } from '../../data/bacoffee.data';
-import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
+import { ScrollProgressDirective } from '../../directives/scroll-progress.directive';
 
 @Component({
   selector: 'app-menu-showcase',
   standalone: true,
-  imports: [RevealOnScrollDirective],
+  imports: [ScrollProgressDirective],
   templateUrl: './menu-showcase.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
