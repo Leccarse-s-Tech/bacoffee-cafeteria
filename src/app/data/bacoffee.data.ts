@@ -8,17 +8,12 @@ export interface HeroMetadataItem {
   readonly value: string;
 }
 
-export interface MenuItem {
-  readonly name: string;
-  readonly description: string;
-}
-
-export interface MenuCategory {
+export interface FoodCarouselItem {
   readonly id: string;
-  readonly label: string;
+  readonly title: string;
   readonly image: string;
-  readonly imageAlt: string;
-  readonly items: readonly MenuItem[];
+  readonly alt: string;
+  readonly objectPosition?: string;
 }
 
 export interface BrunchEventPanel {
@@ -66,7 +61,7 @@ export const BUSINESS_INFO = {
   whatsappHeroReserveUrl:
     'https://wa.me/5511913603173?text=Ol%C3%A1%2C%20gostaria%20de%20fazer%20uma%20reserva%20na%20Bacoffee.',
   whatsappMenuUrl:
-    'https://wa.me/5511913603173?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20o%20card%C3%A1pio%20do%20dia%20da%20Bacoffee.',
+    'https://wa.me/5511913603173?text=Ol%C3%A1%2C%20gostaria%20de%20consultar%20o%20card%C3%A1pio%20completo%20da%20Bacoffee.',
   whatsappVisitUrl:
     'https://wa.me/5511913603173?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Bacoffee%20e%20quero%20falar%20com%20voc%C3%AAs.',
 } as const;
@@ -89,118 +84,55 @@ export const HERO_METADATA: readonly HeroMetadataItem[] = [
   { label: 'Faixa de preço', value: 'R$ 40 a R$ 60 por pessoa' },
 ];
 
-export const MENU_CATEGORIES: readonly MenuCategory[] = [
+export const FOOD_CAROUSEL_ITEMS: readonly FoodCarouselItem[] = [
   {
-    id: 'cafes-e-bebidas',
-    label: 'Cafés e Bebidas',
-    image: 'assets/images/menu-cafes.webp',
-    imageAlt: 'Cappuccino gelado cremoso em taça transparente e expresso em xícara verde musgo sobre mesa de madeira.',
-    items: [
-      {
-        name: 'Cafés Especiais Micro Lote',
-        description: 'Bebida quente ou fria, com escolha de leite e sabores.',
-      },
-      {
-        name: 'Café Expresso',
-        description: 'Extração equilibrada com grãos selecionados.',
-      },
-      {
-        name: 'Pistacchioccino',
-        description: 'Receita da casa servida quente ou gelada.',
-      },
-      {
-        name: 'Cappuccino Gelado',
-        description: 'Cremoso e refrescante, favorito entre os clientes.',
-      },
-      {
-        name: 'Seleção de Chás',
-        description: 'Infusões quentes e aromáticas.',
-      },
-      {
-        name: 'Bebidas Alcoólicas e Cervejas',
-        description: 'Opções para acompanhar o fim de tarde.',
-      },
-    ],
+    id: 'avocado-pao-de-queijo',
+    title: 'Avocado Toast e Minipães de Queijo',
+    image: 'assets/images/food-01-avocado-pao-de-queijo.webp',
+    alt: 'Prato verde sálvia da Bacoffee com avocado toast, minipães de queijo, doce de leite e xícara azul-marinho.',
   },
   {
-    id: 'brunch-e-salgados',
-    label: 'Brunch e Salgados',
-    image: 'assets/images/menu-brunch.webp',
-    imageAlt: 'Avocado toast com ovos mexidos e minipães de queijo servidos em prato verde musgo.',
-    items: [
-      {
-        name: 'Avocado Toast',
-        description: 'Torrada artesanal com abacate preparada na hora.',
-      },
-      {
-        name: 'Tostado de Parma',
-        description: 'Pão crocante e recheio bem servido.',
-      },
-      {
-        name: 'Torrada com Cogumelos',
-        description: 'Pão artesanal dourado com cogumelos.',
-      },
-      {
-        name: 'Torrada com Presunto',
-        description: 'Clássico da cozinha para acompanhar seu café.',
-      },
-      {
-        name: 'Ovos Mexidos e Torrada',
-        description: 'Cremosos, feitos na hora sobre pão tostado.',
-      },
-      {
-        name: 'Pão na Chapa',
-        description: 'Simples, quente e crocante para acompanhar o expresso.',
-      },
-      {
-        name: 'Waffle de Pão de Queijo',
-        description: 'Massa de pão de queijo dourada no formato waffle.',
-      },
-      {
-        name: 'Porção de 6 Minipães de Queijo',
-        description: 'Quentinhos para dividir na mesa.',
-      },
-    ],
+    id: 'pistacchioccino',
+    title: 'Pistacchioccino',
+    image: 'assets/images/food-02-pistacchioccino.webp',
+    alt: 'Taça de Pistacchioccino da Bacoffee com borda de creme de pistache e chantilly sobre jogo americano verde.',
   },
   {
-    id: 'doces-e-confeitaria',
-    label: 'Doces e Confeitaria',
-    image: 'assets/images/menu-doces.webp',
-    imageAlt: 'Fatia de torta cookie com creme de avelã servida ao lado de café expresso.',
-    items: [
-      {
-        name: 'Torta Cookie com Nutella',
-        description: 'Assinatura da vitrine, servida morna com creme de avelã.',
-      },
-      {
-        name: 'Bolos e Sobremesas Artesanais',
-        description: 'Preparos do dia para acompanhar cafés e chás.',
-      },
-    ],
+    id: 'torta-cookie-nutella',
+    title: 'Torta Cookie com Nutella',
+    image: 'assets/images/food-03-torta-cookie-nutella.webp',
+    alt: 'Fatia de Torta Cookie com Nutella servida em prato estampado da Bacoffee com lavanda ao fundo.',
   },
   {
-    id: 'opcoes-e-personalizacao',
-    label: 'Opções e Personalização',
-    image: 'assets/images/menu-opcoes.webp',
-    imageAlt: 'Café gelado, café quente em xícara verde musgo e torrada com cogumelos sobre jogo americano sálvia.',
-    items: [
-      {
-        name: 'Bebidas sob Medida',
-        description: 'Escolha temperatura (quente ou fria), tipos de leite e sabores.',
-      },
-      {
-        name: 'Opções Veganas',
-        description: 'Preparos sem ingredientes de origem animal.',
-      },
-      {
-        name: 'Opções Vegetarianas',
-        description: 'Toasts, acompanhamentos e bebidas ao longo do dia.',
-      },
-      {
-        name: 'Cardápio Infantil',
-        description: 'Opções para crianças, com cadeirinhas altas no salão.',
-      },
-    ],
+    id: 'bolo-artesanal-cafe',
+    title: 'Bolo Artesanal e Café Filtrado',
+    image: 'assets/images/food-04-bolo-limao-cafe.webp',
+    alt: 'Fatia de bolo artesanal de limão com cobertura cremosa e café filtrado em jarra de vidro ao fundo.',
+  },
+  {
+    id: 'pao-italiano-artesanal',
+    title: 'Pão Italiano Artesanal',
+    image: 'assets/images/food-05-pao-italiano.webp',
+    alt: 'Pão italiano artesanal fatiado sobre tábua de madeira na mesa da Bacoffee.',
+    objectPosition: '48% 50%',
+  },
+  {
+    id: 'cafe-expresso',
+    title: 'Café Expresso',
+    image: 'assets/images/food-06-cafe-expresso.webp',
+    alt: 'Xícara cerâmica de café expresso sobre pires verde escuro e grãos de café na mesa da Bacoffee.',
+  },
+  {
+    id: 'mesa-de-brunch',
+    title: 'Mesa de Brunch',
+    image: 'assets/images/food-07-mesa-brunch.webp',
+    alt: 'Mesa posta na Bacoffee com dois toasts artesanais, cappuccino gelado e café.',
+  },
+  {
+    id: 'tostado-de-parma',
+    title: 'Tostado de Parma',
+    image: 'assets/images/food-08-tostado-parma-soda.webp',
+    alt: 'Tostado de Parma servido em prato escuro fosco acompanhado de soda artesanal sobre jogo americano verde.',
   },
 ];
 

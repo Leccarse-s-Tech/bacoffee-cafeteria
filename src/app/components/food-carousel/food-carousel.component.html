@@ -1,0 +1,116 @@
+<section
+  id="cardapio"
+  appScrollProgress
+  class="linen-surface w-full max-w-full overflow-x-clip border-t border-[#D5CEBF] py-16 md:py-24"
+>
+  <div class="w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+    <div class="flex flex-col gap-6 border-b border-[#D5CEBF] pb-8 md:flex-row md:items-end md:justify-between">
+      <div class="min-w-0">
+        <p class="overline-label text-[#825632]">DA COZINHA E DO BALCÃO</p>
+        <h2 class="section-h2 mt-3 text-[#1D1E1C]">
+          O sabor de perto, como chega à mesa.
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <div
+          class="h-[2px] w-28 overflow-hidden bg-[#D5CEBF] sm:w-36"
+          aria-hidden="true"
+        >
+          <div
+            class="h-full w-full origin-left bg-[#825632] transition-transform duration-150 ease-out"
+            [style.transform]="'scaleX(' + progress() + ')'"
+          ></div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Prato anterior"
+            [disabled]="!canPrev()"
+            (click)="scrollByStep(-1)"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#1D1E1C] bg-[#F6F2E9] text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8] disabled:cursor-not-allowed disabled:border-[#D5CEBF] disabled:text-[#4F524C]/45"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M12.5 5l-5 5 5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            aria-label="Próximo prato"
+            [disabled]="!canNext()"
+            (click)="scrollByStep(1)"
+            class="inline-flex h-10 w-10 cursor-pointer items-center justify-center border border-[#1D1E1C] bg-[#F6F2E9] text-[#1D1E1C] transition-colors hover:bg-[#EDE6D8] disabled:cursor-not-allowed disabled:border-[#D5CEBF] disabled:text-[#4F524C]/45"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M7.5 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div
+    #track
+    role="region"
+    aria-roledescription="carrossel"
+    aria-label="Fotos reais dos pratos e cafés da Bacoffee"
+    tabindex="0"
+    (keydown)="onTrackKeydown($event)"
+    (pointerdown)="onPointerDown($event)"
+    (pointermove)="onPointerMove($event)"
+    (pointerup)="onPointerUp($event)"
+    (pointercancel)="onPointerUp($event)"
+    class="carousel-track mt-8 flex w-full snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 pt-2 select-none sm:gap-6 sm:px-8 lg:px-12 xl:px-16"
+    [class.cursor-grab]="!dragging()"
+    [class.cursor-grabbing]="dragging()"
+  >
+    @for (item of items; track item.id) {
+      <figure
+        class="group relative aspect-[4/5] w-[78vw] max-w-[340px] min-h-[300px] shrink-0 snap-start overflow-hidden border border-[#D5CEBF] bg-[#EDE6D8] sm:w-[46vw] sm:max-w-[420px] sm:min-h-[420px] lg:w-[30vw] lg:max-w-[460px] lg:min-h-[520px] xl:w-[26vw] xl:max-w-[500px]"
+      >
+        <div class="scroll-carousel-zoom h-full w-full">
+          <img
+            [src]="item.image"
+            [alt]="item.alt"
+            [style.object-position]="item.objectPosition || 'center'"
+            width="1280"
+            height="1600"
+            loading="lazy"
+            draggable="false"
+            class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        </div>
+
+        <div
+          class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#1D1E1C]/80 via-[#1D1E1C]/25 to-transparent"
+          aria-hidden="true"
+        ></div>
+
+        <figcaption class="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6">
+          <p class="font-display text-lg font-medium leading-snug text-[#F6F2E9] sm:text-xl">
+            {{ item.title }}
+          </p>
+        </figcaption>
+      </figure>
+    }
+  </div>
+
+  <div class="mt-8 w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+    <div class="flex flex-col items-start justify-between gap-4 border-t border-[#D5CEBF] pt-6 sm:flex-row sm:items-center">
+      <p class="text-sm text-[#4F524C] md:text-base">
+        Opções veganas, vegetarianas e cardápio infantil disponíveis.
+      </p>
+      <a
+        [href]="business.whatsappMenuUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex shrink-0 items-center justify-center bg-[#2E473B] px-5 py-3 text-sm font-medium text-[#F6F2E9] transition-colors hover:bg-[#23372E]"
+      >
+        Pedir cardápio completo no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>

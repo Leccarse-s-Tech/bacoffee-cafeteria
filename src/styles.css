@@ -173,6 +173,20 @@ section[id] {
   will-change: transform;
 }
 
+.scroll-carousel-zoom {
+  transform: scale(calc(1.06 - var(--sp, 0.5) * 0.05));
+  will-change: transform;
+}
+
+.carousel-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
 .scroll-house-salon {
   transform: translate3d(0, calc((var(--sp, 0.5) - 0.5) * 34px), 0) scale(calc(1.06 - var(--sp, 0.5) * 0.04));
   will-change: transform;
@@ -207,6 +221,7 @@ section[id] {
   .scroll-emblem,
   .scroll-hero-photo,
   .scroll-menu-photo,
+  .scroll-carousel-zoom,
   .scroll-house-salon,
   .scroll-house-detail,
   .scroll-botanical-drift,
