@@ -138,7 +138,7 @@ export const FOOD_CAROUSEL_ITEMS: readonly FoodCarouselItem[] = [
 export const BRUNCH_AND_EVENTS: readonly BrunchEventPanel[] = [
   {
     id: 'brunch-domingo',
-    title: 'Café da manhã demorado e mesa farta aos domingos.',
+    title: 'Brunch e mesa farta aos domingos.',
     copy: 'Toasts na chapa, ovos mexidos, waffle de pão de queijo, cafés e doces para dividir com quem você gosta. Chegue cedo ou reserve sua mesa pelo WhatsApp.',
     ctaLabel: 'Reservar mesa para o brunch',
     ctaHref:
