@@ -29,7 +29,7 @@ export class FoodCarouselComponent implements AfterViewInit, OnDestroy {
 
   protected readonly business = BUSINESS_INFO;
   protected readonly items = FOOD_CAROUSEL_ITEMS;
-  protected readonly progress = signal(0.125);
+  protected readonly progress = signal(1 / FOOD_CAROUSEL_ITEMS.length);
   protected readonly canPrev = signal(false);
   protected readonly canNext = signal(true);
   protected readonly dragging = signal(false);

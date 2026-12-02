@@ -13,7 +13,7 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render hero, full-bleed food carousel with 8 real items, and clean copy', () => {
+  it('should render hero, full-bleed food carousel with 7 real items, and clean copy', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
@@ -21,7 +21,7 @@ describe('AppComponent', () => {
 
     expect(compiled.querySelector('h1')?.textContent).toContain('Café feito na hora');
     expect(compiled.querySelector('app-food-carousel')).toBeTruthy();
-    expect(compiled.querySelectorAll('app-food-carousel figure').length).toBe(8);
+    expect(compiled.querySelectorAll('app-food-carousel figure').length).toBe(7);
     expect(text).toContain('Pistacchioccino');
     expect(text).toContain('Torta Cookie com Nutella');
     expect(text).toContain('Tostado de Parma');

@@ -122,12 +122,6 @@ export const FOOD_CAROUSEL_ITEMS: readonly FoodCarouselItem[] = [
     alt: 'Xícara cerâmica de café expresso sobre pires verde escuro e grãos de café na mesa da Bacoffee.',
   },
   {
-    id: 'mesa-de-brunch',
-    title: 'Mesa de Brunch',
-    image: 'assets/images/food-07-mesa-brunch.webp',
-    alt: 'Mesa posta na Bacoffee com dois toasts artesanais, cappuccino gelado e café.',
-  },
-  {
     id: 'tostado-de-parma',
     title: 'Tostado de Parma',
     image: 'assets/images/food-08-tostado-parma-soda.webp',
