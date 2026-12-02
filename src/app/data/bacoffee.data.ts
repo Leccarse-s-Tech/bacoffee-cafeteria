@@ -18,7 +18,6 @@ export interface FoodCarouselItem {
 
 export interface BrunchEventPanel {
   readonly id: string;
-  readonly overline: string;
   readonly title: string;
   readonly copy: string;
   readonly ctaLabel: string;
@@ -139,7 +138,6 @@ export const FOOD_CAROUSEL_ITEMS: readonly FoodCarouselItem[] = [
 export const BRUNCH_AND_EVENTS: readonly BrunchEventPanel[] = [
   {
     id: 'brunch-domingo',
-    overline: 'DOMINGOS DAS 08H ÀS 12H',
     title: 'Café da manhã demorado e mesa farta aos domingos.',
     copy: 'Toasts na chapa, ovos mexidos, waffle de pão de queijo, cafés e doces para dividir com quem você gosta. Chegue cedo ou reserve sua mesa pelo WhatsApp.',
     ctaLabel: 'Reservar mesa para o brunch',
@@ -148,8 +146,7 @@ export const BRUNCH_AND_EVENTS: readonly BrunchEventPanel[] = [
   },
   {
     id: 'espaco-privativo',
-    overline: 'RESERVAS E COMEMORAÇÕES',
-    title: 'Espaço privativo para aniversários e encontros.',
+    title: 'Espaço privativo para aniversários e eventos.',
     copy: 'A casa recebe reservas e conta com espaço reservado para celebrações, aniversários e cafés de equipe.',
     ctaLabel: 'Consultar disponibilidade de espaço',
     ctaHref:
